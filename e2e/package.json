@@ -1,0 +1,49 @@
+{
+  "name": "klaw-playwright-tests",
+  "private": true,
+  "type": "module",
+  "main": "",
+  "license": "Apache-2.0",
+  "engineStrict": true,
+  "engines": {
+    "node": ">=20.0.0 <21.0.0",
+    "pnpm": ">=9.0.0 <10.0.0",
+    "yarn": "❗Please use pnpm to assure a consistent package management.",
+    "npm": "❗Please use pnpm to assure a consistent package management."
+  },
+  "scripts": {
+    "__build-klaw": "./setup-env.sh",
+    "__wait-for-local-klaw": "./wait-for-klaw.sh",
+    "__test": "playwright test",
+    "test-local": "pnpm __build-klaw && pnpm __wait-for-local-klaw && pnpm __test",
+    "lint": "prettier --check . && eslint .",
+    "reformat": "prettier --write . && eslint --fix .",
+    "lint-staged": "lint-staged",
+    "prepare": "git config --local core.hooksPath .githooks/",
+    "tsc": "tsc -p tsconfig.json"
+  },
+  "lint-staged": {
+    "**/!(*api.d).{ts,tsx,js}": [
+      "prettier --check",
+      "eslint"
+    ],
+    "**/*.{md, css}": [
+      "prettier --check"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^20.19.43",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.76.0"
+  }
+}
